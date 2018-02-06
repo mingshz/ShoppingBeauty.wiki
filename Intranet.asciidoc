@@ -1,0 +1,30 @@
+# 在内网开发微信相关的应用程序
+微信会需要外网可用的状态，这个给我们本地开发带来了很多不便，所以这里引入了一个手段去处理这个梗。
+
+## 处理思路
+我们的单页面应用已经成功部署在外网环境中，唯一需要转变的时候proxy不要再意图访问内置的java服务器，而是转而访问我们处于内网的本地开发设备。
+
+## 工具
+https://dashboard.ngrok.com
+
+在这个站点注册并且下载客户端程序。
+分别按照https://dashboard.ngrok.com/get-started指南所展示进行授权以及打开本地入口这里将端口改成8080
+```
+ ./ngrok http 8080
+```
+
+成功之后ngrok将提醒你
+
+Forwarding                    http://d4bcb5b8.ngrok.io -> localhost:8080
+
+通过访问 d4bcb5b8.ngrok.io 就可以在外网访问你的本地8080。
+
+## 让sb_test将服务端的请求转发到你的本地
+进入/var/sb_test，执行
+```
+# 别弄错了名字
+java -jar entrance-cli-1.0-jar-with-dependencies.jar -ngrok server=d4bcb5b8.ngrok.io
+# 重启proxy
+docker stop `docker ps |grep sb_test_proxy|awk '{print $1}'`
+```
+
