@@ -5,7 +5,7 @@
 我们的单页面应用已经成功部署在外网环境中，唯一需要转变的时候proxy不要再意图访问内置的java服务器，而是转而访问我们处于内网的本地开发设备。
 
 ## 工具
-https://dashboard.ngrok.com
+https://dashboard.ngrok.com 也可以采用国内速度更快的解决方案 https://natapp.cn/ 基于ngrok构建的，基本一样。
 
 在这个站点注册并且下载客户端程序。
 分别按照https://dashboard.ngrok.com/get-started指南所展示进行授权以及打开本地入口这里将端口改成8080
