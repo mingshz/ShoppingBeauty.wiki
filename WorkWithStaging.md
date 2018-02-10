@@ -10,7 +10,7 @@ http://manager.staging.sb.lmjia.cn
 http://mysqlAdmin.staging.sb.lmjia.cn
 用户名和密码分别为sb,sb
 ## 如何方便地登录管理后台
-1. 打开 http://manager.staging.sb.lmjia.cn，等待出现二维码界面；
+1. 打开 http://manager.staging.sb.lmjia.cn  等待出现二维码界面；
 1. 想下自己要登录哪个帐号(Login)，就拿到它的id；
 1. 到 http://mysqlAdmin.staging.sb.lmjia.cn 执行语句:
 ```mysql
