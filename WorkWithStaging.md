@@ -10,14 +10,9 @@ http://manager.staging.sb.lmjia.cn
 http://mysqlAdmin.staging.sb.lmjia.cn
 用户名和密码分别为sb,sb
 ## 如何方便地登录管理后台
-1. 打开 http://manager.staging.sb.lmjia.cn  等待出现二维码界面；
-1. 想下自己要登录哪个帐号(Login)，就拿到它的id；
-1. 到 http://mysqlAdmin.staging.sb.lmjia.cn 执行语句:
-```mysql
-select MAX(`ID`) from `loginrequest`;
-# 获取当前最新的登录请求ID
-update `loginrequest` SET `login_ID`=targetId WHERE `ID` = 取到的LoginRequest MAXID
-```
-这个办法也可以帮助他人登录特定管理帐号。
+首先确认需要登录的login ID
+
+非常简单的在浏览器打开 http://manager.staging.sb.lmjia.cn/loginAs/{id} 即可完成登录。
+
 ## 服务器发生错误？
 查看/var/sb_test/workingLogs/app.log
